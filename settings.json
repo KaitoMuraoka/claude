@@ -1,7 +1,11 @@
 {
   "env": {
-    "EDITOR": "nvim"
+    "EDITOR": "emacsclient -nw"
   },
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "model": "sonnet",
   "statusLine": {
     "type": "command",
     "command": "sh $HOME/.claude/statusline-command.sh"
@@ -9,5 +13,5 @@
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true
   },
-  "model": "opus"
+  "skipAutoPermissionPrompt": true
 }
