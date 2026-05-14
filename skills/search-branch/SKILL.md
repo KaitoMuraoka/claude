@@ -1,5 +1,5 @@
 ---
-name: git-branch-inspector
+name: search-branch
 description: >
   現在のGitブランチの変更内容を調査・分析するスキル。
   「ブランチの変更を調べて」「このブランチで何を変えた？」「差分を見せて」
@@ -49,29 +49,13 @@ git status --short
 
 ```bash
 # ローカルブランチ一覧（現在のブランチを除く）
-git branch | grep -v "^\*" | sed 's/^[[:space:]]*//'
-
-# リモート追跡ブランチ一覧（HEAD を除く）
-git branch -r | grep -v "HEAD" | sed 's/^[[:space:]]*//'
-
-# リモートのデフォルトブランチ（参考情報として取得）
-git remote show origin 2>/dev/null | grep "HEAD branch" | awk '{print $NF}'
+git branch --format='%(refname:short)' | grep -v "^$(git branch --show-current)$"
 ```
 
-収集したブランチ一覧をユーザーに提示し、**`ask_user_input_v0` ツールで選択させる**：
+収集したブランチ一覧を **`ask_user_input_v0` ツールで選択させる**：
 
-- ローカルブランチと `origin/` プレフィックス付きリモートブランチを合わせてリストアップ
-- リモートのデフォルトブランチ（main/master 等）が判明している場合は先頭に表示
-- 選択肢が多い場合（10件超）は `main`, `master`, `develop`, `origin/main`, `origin/master` など一般的なものを優先して上位に並べる
-- 「その他（直接入力）」も選択肢に加える
-
-例：
-> ベースブランチを選んでください：
-> - main
-> - master
-> - develop
-> - origin/main
-> - その他（直接入力）
+- ローカルブランチのみをリストアップ（現在ブランチ除外）
+- 「その他（直接入力）」も加える
 
 ユーザーが「その他」を選んだ場合はブランチ名を直接入力してもらう。
 選択されたブランチが存在しない場合はエラーを伝え、再選択を促す。
