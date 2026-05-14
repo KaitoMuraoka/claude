@@ -59,15 +59,6 @@ allowed-tools: Bash
 
 ## 確認方法
 <!-- レビュワーが動作確認する手順 -->
-
-## Screenshots
-<!-- UI 変更がある場合のみ記載 -->
-
-## 補足
-<!-- その他補足事項があれば -->
-
-## Links
-<!-- 関連 Issue や参考リンク -->
 ```
 
 ---
@@ -75,6 +66,3 @@ allowed-tools: Bash
 ## テンプレート適用ルール
 
 - `🤖 Generated with Claude Code` のフッターは **付けない**
-- UI の変更がない場合は `## Screenshots` のテーブルを省略してよいが、セクション見出し（`## Screenshots`）は残す
-- `## 補足`・`## Links` も同様に、内容がなければ見出しのみ残す
-- `## Links` の `close #issue番号` はリンク先が不明な場合は削除する
